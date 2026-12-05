@@ -154,8 +154,9 @@
   });
 
   window.addEventListener('scroll', req, { passive: true });
+  var lastW = window.innerWidth, touchy = window.matchMedia('(pointer: coarse)').matches;
   var rt;
-  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { measure(); req(); }, 120); });
+  window.addEventListener('resize', function () { if (touchy && window.innerWidth === lastW) return; lastW = window.innerWidth; clearTimeout(rt); rt = setTimeout(function () { measure(); req(); }, 120); });
   if (mqReduce.addEventListener) mqReduce.addEventListener('change', function () { measure(); req(); });
   window.addEventListener('load', function () { measure(); req(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { measure(); req(); });

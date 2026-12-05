@@ -100,7 +100,7 @@
   var ticking = false, lastWords = -1;
   function frame() {
     ticking = false;
-    var y = window.scrollY, vh = window.innerHeight;
+    var y = window.scrollY, vh = window.innerHeight, narrow = window.innerWidth < 880;
     if (root.scrollHeight !== lastDoc) { measureStrip(); placeMarks(); }
 
     // Rail
@@ -113,14 +113,14 @@
     var atEnd = p > 0.995;
     railCue.textContent = atEnd ? 'Hết chương trình' : now.name;
     cues.forEach(function (c) {
-      c.mark.classList.toggle('is-passed', c.top <= y + vh * 0.45);
-      c.mark.classList.toggle('is-now', c === now);
-      if (c === now) c.mark.setAttribute('aria-current', 'true'); else c.mark.removeAttribute('aria-current');
+      var ps = c.top <= y + vh * 0.45, nw = c === now;
+      if (c.ps !== ps) { c.ps = ps; c.mark.classList.toggle('is-passed', ps); }
+      if (c.nw !== nw) { c.nw = nw; c.mark.classList.toggle('is-now', nw); if (nw) c.mark.setAttribute('aria-current', 'true'); else c.mark.removeAttribute('aria-current'); }
     });
 
     if (!reduce) {
       // Hero parallax
-      if (hero && !hero.classList.contains('is-pin') && y < vh * 1.3) hero.style.setProperty('--hy', (y * 0.14).toFixed(1) + 'px');
+      if (!narrow && hero && !hero.classList.contains('is-pin') && y < vh * 1.3) hero.style.setProperty('--hy', (y * 0.14).toFixed(1) + 'px');
 
       // Chữ lột lớp
       if (words.length) {
@@ -131,7 +131,7 @@
       }
 
       // Plate parallax nhẹ
-      plates.forEach(function (f) {
+      if (!narrow) plates.forEach(function (f) {
         var b = f.getBoundingClientRect();
         if (b.bottom < -100 || b.top > vh + 100) return;
         var off = ((b.top + b.height / 2) - vh / 2) / vh;
@@ -188,7 +188,7 @@
   /* ---------- Khởi động ---------- */
   function init() { buildRig(); measureStrip(); placeMarks(); frame(); }
   window.addEventListener('scroll', req, { passive: true });
-  window.addEventListener('resize', function () { buildRig(); measureStrip(); placeMarks(); req(); });
+  var sW = window.innerWidth, sTouch = window.matchMedia('(pointer: coarse)').matches; window.addEventListener('resize', function () { if (sTouch && window.innerWidth === sW) { return; } sW = window.innerWidth; buildRig(); measureStrip(); placeMarks(); req(); });
   window.addEventListener('load', init);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(init);
   init();

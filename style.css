@@ -759,3 +759,15 @@ html:has(dialog[open]) .cur__glow { display: none; }
   .profile.is-pin .profile__grid .sk { max-width: 25%; }
   .profile.is-pin .profile__grid .sk:nth-child(even) { left: 35%; }
 }
+
+/* ===== Mobile: giảm tải để cuộn mượt ===== */
+@media (max-width: 879px) {
+  .strip.is-flow .strip__track { perspective: none; transform-style: flat; }
+  .strip.is-flow .strip__item, .strip.is-flow li.is-front .strip__item { box-shadow: 0 0 0 1px rgba(255, 255, 255, .14); }
+  .strip.is-flow li.is-front .strip__item { box-shadow: 0 0 0 1px rgba(224, 196, 143, .6); }
+  .exp.is-pin .job { box-shadow: 0 10px 16px -12px rgba(0, 0, 0, .85); }
+  .pjm, .glass { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16); }
+  .about, .contact, .profile { content-visibility: auto; contain-intrinsic-size: auto 800px; }
+  .exp.is-pin .job, .strip.is-flow .strip__track li { backface-visibility: hidden; }
+  .hero__lines, .hero__flash, .hero__dust { display: none; }
+}

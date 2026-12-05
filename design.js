@@ -40,7 +40,7 @@
       var sc = 1.1 - Math.min(a, 1) * 0.2 - Math.max(0, Math.min(a, 3) - 1) * 0.06;
       var op = a > 3 ? 0 : 1 - Math.max(0, a - 1.2) * 0.4;
       var l = items[i];
-      l.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,' + z.toFixed(0) + 'px) rotateY(' + ry.toFixed(2) + 'deg) scale(' + sc.toFixed(4) + ')';
+      l.style.transform = nar ? 'translate3d(' + x.toFixed(1) + 'px,0,0) scale(' + sc.toFixed(3) + ')' : 'translate3d(' + x.toFixed(1) + 'px,0,' + z.toFixed(0) + 'px) rotateY(' + ry.toFixed(2) + 'deg) scale(' + sc.toFixed(4) + ')';
       l.style.opacity = op.toFixed(3);
       dims[i].style.opacity = (Math.min(a, 1) * 0.42).toFixed(3);
       l.style.zIndex = String(50 - Math.round(a * 6));
@@ -63,8 +63,9 @@
   }, true);
 
   window.addEventListener('scroll', req, { passive: true });
+  var lastW = window.innerWidth, touchy = window.matchMedia('(pointer: coarse)').matches;
   var rt;
-  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { measure(); req(); }, 120); });
+  window.addEventListener('resize', function () { if (touchy && window.innerWidth === lastW) return; lastW = window.innerWidth; clearTimeout(rt); rt = setTimeout(function () { measure(); req(); }, 120); });
   if (mqReduce.addEventListener) mqReduce.addEventListener('change', function () { measure(); req(); });
   window.addEventListener('load', function () { measure(); req(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { measure(); req(); });
