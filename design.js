@@ -16,7 +16,7 @@
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 
   function measure() {
-    pinned = !mqReduce.matches && window.innerWidth >= 880 && window.innerHeight >= 560;
+    pinned = !mqReduce.matches && (window.innerWidth >= 880 ? window.innerHeight >= 560 : window.innerHeight >= 640);
     sec.classList.toggle('is-flow', pinned);
     if (!pinned) { sec.style.height = ''; items.forEach(function (l) { l.style.transform = ''; l.style.opacity = ''; l.style.zIndex = ''; }); return; }
     vh = window.innerHeight; vw = window.innerWidth; seg = vh * 0.55;
@@ -31,7 +31,7 @@
     var u = window.scrollY - top0;
     if (u < -vh || u > sec.offsetHeight) return;
     var pos = clamp(u / seg, 0, N - 1);
-    var near = Math.min(vw * 0.31, 420), far = Math.min(vw * 0.1, 130);
+    var nar = vw < 880, near = nar ? vw * 0.5 : Math.min(vw * 0.31, 420), far = nar ? vw * 0.07 : Math.min(vw * 0.1, 130);
     for (var i = 0; i < N; i++) {
       var d = i - pos, a = Math.abs(d), sgn = d < 0 ? -1 : 1;
       var x = sgn * (Math.min(a, 1) * near + Math.max(0, Math.min(a, 3) - 1) * far);

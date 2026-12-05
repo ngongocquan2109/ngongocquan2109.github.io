@@ -14,16 +14,16 @@
     var t = j.querySelector('.job__time').textContent.trim();
     return '<span>' + t + '</span>';
   }).join('');
-  var pinned = false, vh = 0, seg = 0, top0 = 0, lastPos = -1, vis = [], fronts = [];
+  var nar = false, pinned = false, vh = 0, seg = 0, top0 = 0, lastPos = -1, vis = [], fronts = [];
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
   function ease(t) { return 1 - Math.pow(1 - t, 3); }
 
   function measure() {
-    pinned = !mqReduce.matches && window.innerWidth >= 880 && window.innerHeight >= 560;
+    pinned = !mqReduce.matches && (window.innerWidth >= 880 ? window.innerHeight >= 560 : window.innerHeight >= 640);
     sec.classList.toggle('is-pin', pinned);
     lastPos = -1; vis = []; fronts = [];
     if (!pinned) { sec.style.height = ''; jobs.forEach(function (j) { j.style.transform = ''; j.style.opacity = ''; j.style.zIndex = ''; j.style.visibility = ''; j.style.pointerEvents = ''; }); return; }
-    vh = window.innerHeight; seg = vh * 0.85;
+    vh = window.innerHeight; nar = window.innerWidth < 880; seg = vh * 0.85;
     sec.style.height = Math.round(vh + (N - 1) * seg + vh * 0.55) + 'px';
     top0 = sec.getBoundingClientRect().top + window.scrollY;
   }
@@ -44,7 +44,7 @@
       if (d < -1 || d > 2.6) { if (vis[i] !== 0) { vis[i] = 0; j.style.visibility = 'hidden'; } continue; }
       if (vis[i] !== 1) { vis[i] = 1; j.style.visibility = 'visible'; }
       var y, sc, op;
-      if (d < 0) { var e0 = ease(-d); y = -e0 * vh * 0.5; sc = 1 - e0 * 0.06; op = 1 - e0; }
+      if (d < 0) { var e0 = ease(-d); y = -e0 * vh * (nar ? 0.3 : 0.5); sc = 1 - e0 * 0.06; op = nar ? Math.max(0, 1 - e0 * 2) : 1 - e0; }
       else { var m = Math.min(d, 2.6); y = m * 34; sc = 1 - m * 0.05; op = 1; }
       j.style.transform = 'translate3d(0,' + y.toFixed(1) + 'px,0) scale(' + sc.toFixed(4) + ')';
       j.style.opacity = d < 0 ? op.toFixed(3) : '1';
