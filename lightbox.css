@@ -80,3 +80,7 @@ body:has(dialog[open]) { overflow: hidden; }
 .md__viewer button { cursor: pointer; background: rgba(0, 0, 0, .55); border-color: rgba(255, 255, 255, .7); }
 .md__viewer button:hover { background: var(--md-accent); color: var(--md-accent-ink); }
 @media (prefers-reduced-motion: reduce) { .md__viewer img { transition: none; } }
+
+/* Chế độ chỉ xem ảnh */
+.md--photos .md__video, .md--photos .md__label:first-child { display: none; }
+.md--photos .md__label { margin-top: 0; }

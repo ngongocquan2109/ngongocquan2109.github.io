@@ -41,16 +41,18 @@
     showViewer(n);
   }
 
-  function open(key, trigger) {
+  function open(key, trigger, photosOnly) {
     var p = PROJECTS[key];
     if (!p) return;
     designMode = false;
     dlg.classList.remove('md--design');
+    dlg.classList.toggle('md--photos', !!photosOnly);
     current = p;
     lastFocus = trigger;
     titleEl.textContent = p.title;
 
     videoEl.innerHTML = '';
+    if (!photosOnly) {
     var f = document.createElement('iframe');
     f.src = 'https://www.youtube-nocookie.com/embed/' + p.video + '?rel=0&modestbranding=1&playsinline=1';
     f.title = 'Video ' + p.title;
@@ -58,6 +60,7 @@
     f.allowFullscreen = true;
     f.loading = 'lazy';
     videoEl.appendChild(f);
+    }
 
     gridEl.innerHTML = '';
     for (var i = 0; i < p.count; i++) {
@@ -155,6 +158,6 @@
     var d = e.target.closest('[data-design]');
     if (d) { openDesign(parseInt(d.getAttribute('data-design'), 10), d); return; }
     var t = e.target.closest('[data-media]');
-    if (t) open(t.getAttribute('data-media'), t);
+    if (t) open(t.getAttribute('data-media'), t, t.hasAttribute('data-photos'));
   });
 })();
