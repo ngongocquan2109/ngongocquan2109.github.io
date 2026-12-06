@@ -808,3 +808,5 @@ html:has(dialog[open]) .cur__glow { display: none; }
   .exp.is-pin .job .job__badge, .exp.is-pin .job.is-front .job__badge { opacity: 1; animation: none; }
   .exp.is-pin .job.is-front .job__logo::after { animation: none; }
 }
+.job__badge .job__logo { border-radius: 16px; }
+@media (max-width: 879px) { .job__badge .job__logo { border-radius: 13px; } }
