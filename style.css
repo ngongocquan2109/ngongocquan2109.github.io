@@ -810,3 +810,37 @@ html:has(dialog[open]) .cur__glow { display: none; }
 }
 .job__badge .job__logo { border-radius: 16px; }
 @media (max-width: 879px) { .job__badge .job__logo { border-radius: 13px; } }
+
+/* ===== Intro: mở màn sân khấu (~3,4s) ===== */
+html.intro-on, html.intro-on body { overflow: hidden; }
+.intro { display: none; }
+html.intro-on .intro { display: block; position: fixed; inset: 0; z-index: 9999; pointer-events: auto; overflow: hidden; }
+.intro__pane { position: absolute; left: 0; right: 0; height: 50.2%; background: var(--canvas); will-change: transform; }
+.intro__pane--t { top: 0; animation: introT .95s 2.45s cubic-bezier(.76, 0, .24, 1) both; }
+.intro__pane--b { bottom: 0; animation: introB .95s 2.45s cubic-bezier(.76, 0, .24, 1) both; }
+@keyframes introT { to { transform: translateY(-101%); } }
+@keyframes introB { to { transform: translateY(101%); } }
+.intro__core { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; text-align: center; padding: 0 20px; animation: introCore .45s 2.15s ease-in both; }
+@keyframes introCore { to { opacity: 0; transform: scale(1.06); } }
+.intro__beams { position: absolute; inset: 0; pointer-events: none; }
+.intro__beams i { position: absolute; top: 0; width: 26vw; height: 100%; left: 50%; margin-left: -13vw; transform-origin: 50% 0; opacity: 0; background: linear-gradient(180deg, rgba(255, 240, 205, .30), rgba(224, 196, 143, .06) 70%, transparent); clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%); animation: introBeam 1.1s ease-out both; }
+.intro__beams i:nth-child(1) { rotate: -26deg; animation-delay: .15s; }
+.intro__beams i:nth-child(2) { animation-delay: .35s; }
+.intro__beams i:nth-child(3) { rotate: 26deg; animation-delay: .55s; }
+@keyframes introBeam { 0% { opacity: 0; } 45% { opacity: 1; } 100% { opacity: .7; } }
+.intro__clock { position: relative; font-size: .78rem; letter-spacing: .24em; text-transform: uppercase; color: var(--ink-soft); font-variant-numeric: tabular-nums; opacity: 0; animation: introFade .6s .25s ease-out both; }
+.intro__clock em { font-style: normal; color: var(--accent); margin-left: 8px; }
+.intro__name { position: relative; display: grid; gap: 0; font-size: clamp(2.6rem, 9.5vw, 7rem); font-weight: 800; letter-spacing: -.05em; line-height: 1; }
+.intro__name span { display: block; overflow: hidden; padding: .08em .04em .12em; }
+.intro__name b { display: block; font-weight: inherit; transform: translateY(110%); animation: introRise .9s cubic-bezier(.2, .9, .2, 1) both; }
+.intro__name span:nth-child(1) b { animation-delay: .6s; }
+.intro__name span:nth-child(2) b { animation-delay: .78s; }
+.intro__name .lt { font-weight: 300; color: var(--accent); }
+@keyframes introRise { to { transform: none; } }
+.intro__sub { position: relative; font-size: clamp(.8rem, 1.8vw, 1rem); letter-spacing: .08em; color: var(--ink-soft); opacity: 0; animation: introFade .7s 1.45s ease-out both; }
+@keyframes introFade { to { opacity: 1; } }
+.intro__line { position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; background: linear-gradient(90deg, transparent, var(--accent) 30%, #fff3d6 50%, var(--accent) 70%, transparent); box-shadow: 0 0 22px rgba(224, 196, 143, .8); transform: scaleX(0); opacity: 0; animation: introLine 1.2s 1.9s cubic-bezier(.7, 0, .2, 1) both; }
+@keyframes introLine { 0% { transform: scaleX(0); opacity: 1; } 45% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+.intro.is-fast { opacity: 0; transition: opacity .35s ease; pointer-events: none; }
+@media (max-width: 879px) { .intro__beams i { width: 60vw; margin-left: -30vw; } .intro__name { font-size: clamp(2.8rem, 15vw, 4.6rem); } }
+@media (prefers-reduced-motion: reduce) { .intro { display: none !important; } html.intro-on, html.intro-on body { overflow: auto; } }
